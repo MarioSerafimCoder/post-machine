@@ -11,3 +11,7 @@
 - Antes de concluir: `npm run lint`, `npm test`, `npm run build`; para mudanças de interface, `npm run test:e2e`.
 - Atualize `docs/STATE.md` com resultados reais e pendências. Contas e deploy: `docs/SETUP.md`.
 - Não copie código das referências sem verificar licença e compatibilidade.
+
+## ZERO COST POLICY — regra permanente
+
+Nenhuma implementação futura poderá introduzir serviços pagos, recargas automáticas, dependências faturáveis, upgrades ou consumo financeiro adicional sem autorização expressa do proprietário. Qualquer nova funcionalidade deve declarar antes o impacto nas franquias compartilhadas e demonstrar compatibilidade com ZERO_COST_POLICY.md. Operações opcionais devem falhar fechadas quando a franquia gratuita não estiver comprovada.

@@ -83,3 +83,9 @@ O coletor usa lotes de até 50 IDs e aceita no máximo 200 IDs. `YOUTUBE_REQUEST
 Repositório público: não salvar uploads, projetos pessoais, backups, tokens ou arquivos .env. Somente código e futuros metadados públicos das fontes. O domínio de produção está publicado com Access; a validação da sessão autorizada e do agendamento deve ser registrada separadamente em STATE.
 
 QA do build com os cabeçalhos reais: `npm run test:e2e:production` usa Wrangler local na porta 44174. A suíte de desenvolvimento usa 44173; nenhuma utiliza a porta 4173 do BRasa.
+
+## Primeira publicação do Budget Guard SQLite
+
+A primeira migração `brave-budget-v1` usa Durable Object SQLite e só pode ser aplicada pelo workflow protegido **Radar e deploy protegido**, com `apply_budget_migration=true`, depois de confirmar Workers Free. Esse workflow publica Brave sempre como `disabled`; variáveis e segredos de saldo não são encaminhados. O guard só deve ser habilitado depois de uma verificação manual da conta, do ciclo, do crédito, do saldo, do consumo externo, do preço e da atribuição. Valores ausentes mantêm o bloqueio. Não coloque esses valores no Git. A rotina de diagnóstico testa os guards localmente e não consulta Brave.
+
+Rollback: publicar novamente o Worker anterior com `BRAVE_VISUAL_ZERO_SPEND=disabled`; não apagar a classe SQLite nem seus dados. A feature visual não depende dela para abrir projetos existentes.

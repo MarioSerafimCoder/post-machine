@@ -19,15 +19,4 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node benchmarks/check-providers.mjs
-        env:
-          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
-          BRAVE_VISUAL_ZERO_SPEND: ${{ vars.BRAVE_VISUAL_ZERO_SPEND }}
-          VISUAL_EXTERNAL_HOSTS: ${{ vars.VISUAL_EXTERNAL_HOSTS }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: brave-image-check
-          path: benchmarks/.cache/provider-check.json
-          include-hidden-files: true
-          retention-days: 1
+      - run: npm test -- src/features/images/braveBudget.test.ts src/features/images/visualWorker.test.ts
